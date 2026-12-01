@@ -181,6 +181,12 @@ extension Notification.Name {
         configureTabBarAppearance()
 
         deferredInitialization()
+
+        // Control Center / Lock Screen control: runs in the app process via openAppWhenRun
+        ControlActionHandler.openTreatments = {
+            guard !OnboardingManager.shared.shouldShowOnboarding else { return }
+            TrioApp.resolver.resolve(Router.self)?.mainModalScreen.send(.treatmentView)
+        }
     }
 
     /// Handles the deferred initialization of core components.
